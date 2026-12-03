@@ -2,6 +2,7 @@
 // No "use client" here: this page stays a Server Component.
 import CourseCard from "@/components/CourseCard";
 import { EnrollmentProvider, UnitsTotal } from "@/components/EnrollmentContext";
+import PaymentSummary from "@/components/PaymentSummary";
 
 export default function CoursesPage() {
   const courses = [
@@ -17,6 +18,7 @@ export default function CoursesPage() {
 
       <EnrollmentProvider>
         <UnitsTotal />
+        <PaymentSummary />
         {/* 1 column on phones, 2 columns from small screens up */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {courses.map((course) => (
