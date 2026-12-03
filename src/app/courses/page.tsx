@@ -13,7 +13,7 @@ export default function CoursesPage() {
 
   return (
     <main className="p-4 sm:p-8">
-      <h1 className="mb-4 text-2xl font-bold">My CPE Load</h1>
+      <h1 className="page-title mb-4 text-2xl font-bold">My CPE Load</h1>
 
       <EnrollmentProvider>
         <UnitsTotal />

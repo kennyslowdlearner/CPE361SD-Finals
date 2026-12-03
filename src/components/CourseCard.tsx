@@ -10,7 +10,10 @@ interface CourseCardProps {
   units: number;
 }
 
-export default function CourseCard({ code, title, units }: CourseCardProps) {
+
+
+export default function CourseCard({ code, title, units }: CourseCardProps) 
+{
   // each card has its own true/false state, so cards toggle independently
   const [isEnrolled, setIsEnrolled] = useState(false);
   const { changeUnits } = useEnrollment();
@@ -22,9 +25,9 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
     changeUnits(next ? units : -units);
   };
 
-  return (
+    return (
     <div
-      className={`p-4 rounded-lg border ${
+      className={`course-card p-4 rounded-lg border ${
         isEnrolled ? "border-emerald-500 bg-emerald-500/10" : "border-slate-700"
       }`}
     >
@@ -35,10 +38,12 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
 
       <button
         onClick={handleClick}
-        className="mt-3 w-full rounded-md bg-sky-600 px-4 py-3 font-semibold text-white hover:bg-sky-700"
+        className="mt-3 w-full rounded-md bg-sky-600 px-4 py-3 font-semibold text-white transition hover:bg-sky-700 active:scale-95"
       >
         {isEnrolled ? "Enrolled (Click to Drop)" : "Enroll Now"}
       </button>
     </div>
   );
+
+
 }

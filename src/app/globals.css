@@ -24,3 +24,36 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Entrance: title first, then cards one by one */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.page-title {
+  animation: fade-up 0.7s ease-out backwards;
+}
+
+.course-card {
+  animation: fade-up 0.6s ease-out backwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.course-card:nth-child(1) { animation-delay: 0.4s; }
+.course-card:nth-child(2) { animation-delay: 0.55s; }
+.course-card:nth-child(3) { animation-delay: 0.7s; }
+.course-card:nth-child(4) { animation-delay: 0.85s; }
+
+/* Hover: card floats up, grows slightly, and glows */
+.course-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  background-color: rgba(14, 165, 233, 0.12);
+  box-shadow: 0 16px 32px rgba(14, 165, 233, 0.25);
+}
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .page-title, .course-card { animation: none; }
+  .course-card:hover { transform: none; }
+}
